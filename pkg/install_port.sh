@@ -25,6 +25,10 @@ find . -iname $PKG_PATH -maxdepth 1 -print -exec sudo installer -pkg {} -target 
 #	#sudo installer -pkg "$PKG_PATH" -target /
 
 if [[ $? -eq 0 ]]; then
+	echo export PATH=$PATH:/opt/local/bin >> ~/.zshrc
+	echo export PATH=$PATH:/opt/local/bin >> ~/.bashrc
+	echo export PATH=$PATH:/opt/local/bin >> ~/.zprofile
+	source ~/.zshrc
 	echo "Installation complete."
 	exit 0
 else

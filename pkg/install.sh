@@ -25,7 +25,7 @@ case "$OS_NAME" in
       command -v timeout >/dev/null 2>&1 || { echo >&2 "I require timeout but it is not installed. Please install timeout by: port install timeout(mac) or apt install timeout(linux). installing..."; echo $mypasswd | sudo -S port install timeout;}
       command -v parallel >/dev/null 2>&1 || { echo >&2 "I require parallel but it is not installed. Please install parallel by port install parallel(mac) or apt install parallel(linux). installing..."; echo $mypasswd | sudo -S port install parallel;}
       
-      #command -v brew >/dev/null 2>&1 || { echo >&2 "I require brew but it is not installed. Please install brew. install...";   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"; }
+      command -v brew >/dev/null 2>&1 || { echo >&2 "I require brew but it is not installed. Please install brew. install...";   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"; }
       command -v brew >/dev/null 2>&1 || { echo >&2 "I require brew but it is not installed. installing..."; echo $mypasswd | sudo -S installer -pkg Homebrew.pkg -target / ; }
       
       command -v xxd >/dev/null 2>&1 || { echo >&2 "I require xxd but it is not installed. Please install xxd by port install xxd(mac) or apt install xxd(linux). installing..."; echo $mypasswd | sudo -S port install xxd; }
@@ -36,12 +36,16 @@ case "$OS_NAME" in
       echo $mypasswd | sudo -S installer -pkg Arhyas_Command.pkg -target / ; 
       #echo $mypasswd | sudo -S installer -pkg Arhyas_Command_Monitor.pkg -target / ; 
       #echo $mypasswd | sudo -S installer -pkg Arhyas_Command_pdf.pkg -target / ;
+      #make a clone to update code from source in real time
       bash git_clone_init.sh
-      APP_DIR=/Applications/
-      APP_RES_DIR="/Applications/Arhyas Command Multilingual for MacOS 11+.app/Contents/Resources"
-      cd "$APP_RES_DIR"
-      echo $mypasswd | sudo -S ln -s "$APP_RES_DIR"/monitor.command "$APP_DIR"/monitor.command
-      echo $mypasswd | sudo -S ln -s "$APP_RES_DIR"/update.command "$APP_DIR"/update.command
+      #APP_DIR=/Applications/
+      APP_RES_DIR="/Applications/Arhyas_Command_Multilingual_for_MacOS.app/Contents/Resources"
+      #cd "$APP_RES_DIR"
+      echo $mypasswd | sudo -S "$APP_RES_DIR"/dependency_check.sh
+      
+      
+      #echo $mypasswd | sudo -S ln -s "$APP_RES_DIR"/monitor.command "$APP_DIR"/monitor.command
+      #echo $mypasswd | sudo -S ln -s "$APP_RES_DIR"/update.command "$APP_DIR"/update.command
 
       #figure out ways to see all the log files:
 
