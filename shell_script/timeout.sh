@@ -15,7 +15,7 @@ case "$OS_NAME" in
 		command -v traceroute >/dev/null 2>&1 || { echo >&2 "I require traceroute but it is not installed. Please install timeout by: port install traceroute(mac) or apt install traceroute(linux). installing..."; echo $mypasswd | sudo -S apt install traceroute; }
 		command -v curl >/dev/null 2>&1 || { echo >&2 "I require curl but it is not installed. Please install whois by port install whois(mac) or apt install whois(linux). installing..."; echo $mypasswd | sudo -S apt install curl; }
 		APP_RES_DIR=~/Arhyas_Command
-        \shell_script="${APP_RES_DIR}"/shell_script
+        shell_script="${APP_RES_DIR}"/shell_script
 		data_dir="${APP_RES_DIR}"/data
 		txt_dir="${APP_RES_DIR}"/txt
 		log_dir="${APP_RES_DIR}"/log
@@ -25,7 +25,7 @@ case "$OS_NAME" in
 		command -v timeout >/dev/null 2>&1 || { echo >&2 "I require timeout but it is not installed. Please install timeout by: port install timeout(mac) or apt install timeout(linux). installing..."; echo $mypasswd | sudo -S port install timeout; }
 		command -v traceroute >/dev/null 2>&1 || { echo >&2 "I require traceroute but it is not installed. Please install timeout by: port install traceroute(mac) or apt install traceroute(linux). installing..."; echo $mypasswd | sudo -S port install traceroute; }
 		command -v curl >/dev/null 2>&1 || { echo >&2 "I require curl but it is not installed. Please install whois by port install whois(mac) or apt install whois(linux). installing..."; echo $mypasswd | sudo -S port install curl; }
-		APP_RES_DIR="/Applications/Arhyas_Command_Multilingual_for_MacOS.app/Contents/Resources"
+		APP_RES_DIR="/Applications/Arhyas Command.app/Contents/Resources"
 		shell_script="${APP_RES_DIR}"/shell_script
 		data_dir="${APP_RES_DIR}/data"
 		txt_dir="${APP_RES_DIR}"/txt

@@ -38,8 +38,8 @@ case "$OS_NAME" in
       command -v whois >/dev/null 2>&1 || { echo >&2 "I require whois but it is not installed. Please install whois by port install whois(mac) or apt install whois(linux).  please run dependency_check.sh. existing...";  port install whois;  }
       #command -v csvcut >/dev/null 2>&1 || { echo >&2 "I require whois but it is not installed. Please install whois by port install csvcut(mac) or apt install csvcut(linux).  please run dependency_check.sh. existing...";  port install csvcut;  }
       
-      #APP_RES_DIR="/Applications/Arhyas Command Multilingual for MacOS 11+.app/Contents/Resources"
-      APP_RES_DIR=~/Arhyas_Command
+      APP_RES_DIR="/Applications/Arhyas Command.app/Contents/Resources"
+      #APP_RES_DIR=~/Arhyas_Command
       script_dir="${APP_RES_DIR}"/shell_script
       log_dir="${APP_RES_DIR}/log"
       data_dir="${APP_RES_DIR}/data"

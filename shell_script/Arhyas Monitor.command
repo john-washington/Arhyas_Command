@@ -19,7 +19,7 @@ case "$OS_NAME" in
       command -v jq >/dev/null 2>&1 || { echo >&2 "I require jq but it is not installed. Please install jq by: port install jp(mac) or apt install jq(linux). installing..."; sudo apt install jq; }
       ;;
   Darwin*)
-      APP_RES_DIR="/Applications/Arhyas Command Multilingual for MacOS 11+.app/Contents/Resources"
+      APP_RES_DIR="/Applications/Arhyas Command.app/Contents/Resources"
       script_dir="${APP_RES_DIR}"
       log_dir="${APP_RES_DIR}/log"
       command -v xxd >/dev/null 2>&1 || { echo >&2 "I require xxd but it is not installed. Please install xxd by port install xxd(mac) or apt install xxd(linux). installing..."; echo $mypasswd | sudo -S port install xxd | tee -a $APP_RES_DIR/Arhyas_Command.log; }

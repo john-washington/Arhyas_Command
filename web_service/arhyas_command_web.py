@@ -17,7 +17,7 @@ import math
 app = Flask(__name__)
 
 #connect Flask to Redis and RQ Task Queue
-redis_conn = Redis(host="192.168.1.179", port=6379, password='krystar1', decode_responses=False)
+redis_conn = Redis(host="redis.peertalk.net", port=16384, password='krystar1', decode_responses=False)
 task_queue = Queue('arhyas_queue', connection=redis_conn, default_timeout='24h')
 
 #this method is the main entry, for app with one single app server
