@@ -1,0 +1,1 @@
+curl --header "Content-Type: application/json" --request POST --data '{"deviceId":"pi-p", "latitude":44.06, "longitude":-121.32,  "searchDistanceKm":100, "searchText":"en"}'  http://arhyas.command.peertalk.net:5000/grid_master/

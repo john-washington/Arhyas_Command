@@ -1,0 +1,1 @@
+curl --header "Content-Type: application/json" --request POST --data '{"deviceId":"pi-p", "latitude":38.904722222222222, "longitude":-77.01638888888888, "searchDistanceKm":500, "searchText":"en"}'  http://192.168.1.179:5000/grid_master/ 
