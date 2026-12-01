@@ -16,8 +16,9 @@ case "$OS_NAME" in
       command -v whois >/dev/null 2>&1 || { echo >&2 "I require whois but it is not installed. Please install whois by apt install whois(linux). installing..."; echo $mypasswd |  sudo -S apt install whois -y; }
       command -v git >/dev/null 2>&1 || { echo >&2 "I require git but it is not installed. Please install git by port install git(mac). installing..."; echo $mypasswd | sudo -S apt install git -y; }
       command -v logrotate >/dev/null 2>&1 || { echo >&2 "I require logrotate but it is not installed. Please install logrotate by port install logrotate(mac) or apt install logrotate(linux). installing..."; echo $mypasswd | sudo -S apt install logrotate -y; }
-      command -v nmap >/dev/null 2>&1 || { echo >&2 "I require nmap but it is not installed. Please install logrotate by port install logrotate(mac) or apt install logrotate(linux). installing..."; echo $mypasswd | sudo -S apt install nmap -y; }
-      command -v xmlstarlet >/dev/null 2>&1 || { echo >&2 "I require nmap but it is not installed. Please install logrotate by port install logrotate(mac) or apt install logrotate(linux). installing..."; echo $mypasswd | sudo -S apt install xmlstarlet -y; }
+      command -v nmap >/dev/null 2>&1 || { echo >&2 "I require nmap but it is not installed. installing..."; echo $mypasswd | sudo -S apt install nmap -y; }
+      command -v xmlstarlet >/dev/null 2>&1 || { echo >&2 "I require xmlstarlet but it is not installed. installing..."; echo $mypasswd | sudo -S apt install xmlstarlet -y; }
+      command -v jq >/dev/null 2>&1 || { echo >&2 "I require jq but it is not installed. installing..."; echo $mypasswd | sudo -S apt install jq -y; }
      
       ;;
   Darwin*)
