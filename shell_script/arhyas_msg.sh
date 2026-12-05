@@ -6,7 +6,17 @@
 #PATH=$PATH:/opt/local/bin:/usr/bin:/usr/local/bin:/opt/local/sbin:/sbin
 #export $PATH
 
-#!parallel -j 4 --shebang-wrap /bin/bash
+if [[ "$(uname)" == "Darwin" ]]; then
+    # macOS
+    CORES=$(sysctl -n hw.ncpu)
+else
+    # Linux（也适用于大多数 Unix-like 系统）
+    CORES=$(nproc)
+fi
+threads=$CORES/2
+echo "CPU cores: $CORES"
+
+#!parallel -j $threads --shebang-wrap /bin/bash
 host="$1"
 language_code="$2"
 mypasswd="$3"
